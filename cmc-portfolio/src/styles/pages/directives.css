@@ -1,0 +1,176 @@
+.page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.page-header {
+  margin-bottom: 32px;
+}
+
+.page-header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 8px 0;
+}
+
+.page-header .subtitle {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* Directives List */
+.directives-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.directive-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.directive-card.open {
+  border-left: 3px solid #3b82f6;
+}
+
+.directive-card.in-progress {
+  border-left: 3px solid #f59e0b;
+}
+
+.directive-card.completed {
+  border-left: 3px solid #10b981;
+}
+
+.directive-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.directive-header h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 4px 0;
+}
+
+.directive-header p {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 0;
+}
+
+.directive-badges {
+  display: flex;
+  gap: 8px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.badge.priority-high {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.badge.priority-medium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge.priority-low {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.badge.status-open {
+  background: #dbeafe;
+  color: #0c4a6e;
+}
+
+.badge.status-in-progress {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge.status-completed {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.directive-body {
+  margin-bottom: 16px;
+}
+
+.directive-body p {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 8px 0;
+}
+
+.directive-body .assigned {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.directive-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-complete {
+  padding: 10px 16px;
+  background: #10b981;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-complete:hover {
+  background: #059669;
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 16px;
+  }
+
+  .directive-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .directive-badges {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .directive-actions {
+    width: 100%;
+  }
+
+  .btn-complete {
+    flex: 1;
+  }
+}

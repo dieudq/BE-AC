@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biểu đồ 100 Điểm Random</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-top: 0;
+        }
+        canvas {
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            display: block;
+            background: #f9f9f9;
+        }
+        .info {
+            text-align: center;
+            margin-top: 10px;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Đường đi giữa 100 Điểm Random</h1>
+        <canvas id="canvas"></canvas>
+        <div class="info">
+            <p>🔵 Điểm - 🟡 Đường nối</p>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        // Set canvas size
+        canvas.width = 800;
+        canvas.height = 600;
+
+        // Generate 100 random points
+        const points = [];
+        for (let i = 0; i < 100; i++) {
+            points.push({
+                x: Math.random() * (canvas.width - 40) + 20,
+                y: Math.random() * (canvas.height - 40) + 20
+            });
+        }
+
+        // Sort points by angle from center để tạo đường đi hợp lý
+        const centerX = canvas.width / 2;
+        const centerY = canvas.height / 2;
+        
+        points.sort((a, b) => {
+            const angleA = Math.atan2(a.y - centerY, a.x - centerX);
+            const angleB = Math.atan2(b.y - centerY, b.x - centerX);
+            return angleA - angleB;
+        });
+
+        // Draw lines connecting points
+        ctx.strokeStyle = '#667eea';
+        ctx.lineWidth = 1.5;
+        ctx.globalAlpha = 0.6;
+        
+        ctx.beginPath();
+        ctx.moveTo(points[0].x, points[0].y);
+        
+        for (let i = 1; i < points.length; i++) {
+            ctx.lineTo(points[i].x, points[i].y);
+        }
+        
+        // Close the path
+        ctx.lineTo(points[0].x, points[0].y);
+        ctx.stroke();
+
+        // Draw points
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = '#ff6b6b';
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 2;
+
+        points.forEach((point, index) => {
+            ctx.beginPath();
+            ctx.arc(point.x, point.y, 4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Add number for first few points
+            if (index < 10) {
+                ctx.fillStyle = '#333';
+                ctx.font = '10px Arial';
+                ctx.fillText(index + 1, point.x + 6, point.y - 6);
+                ctx.fillStyle = '#ff6b6b';
+            }
+        });
+
+        // Draw center point
+        ctx.fillStyle = '#764ba2';
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, 5, 0, Math.PI * 2);
+        ctx.fill();
+    </script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+/* ==================== DISPUTE PAGE ==================== */
+
+.dispute-page {
+  padding: 40px 0;
+}
+
+.dispute-page h1 {
+  margin-bottom: 30px;
+  font-size: 32px;
+}
+
+.order-summary {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border-left: 4px solid #F44336;
+}
+
+.order-summary h3 {
+  margin: 0 0 10px 0;
+  color: #333;
+  font-size: 16px;
+  border: none;
+}
+
+.order-summary p {
+  margin: 5px 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.dispute-info {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  border-left: 4px solid #ff6b6b;
+}
+
+.dispute-info .info-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 0;
+  background: none;
+}
+
+.dispute-info label {
+  font-size: 12px;
+  color: #999;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.dispute-info p {
+  color: #333;
+  font-size: 14px;
+}
+
+.dispute-fee-info {
+  background: #fff3cd;
+  padding: 20px;
+  border-radius: 8px;
+  border-left: 4px solid #FFC107;
+  margin: 20px 0;
+}
+
+.dispute-fee-info h4 {
+  margin: 0 0 10px 0;
+  color: #856404;
+}
+
+.dispute-fee-info p {
+  margin: 5px 0;
+  color: #856404;
+  font-size: 14px;
+}
+
+.refund-info {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 20px;
+  border: 1px solid #eee;
+}
+
+.refund-info h3 {
+  border: none;
+  padding: 0;
+  margin: 0 0 15px 0;
+}
+
+.refund-details {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 6px;
+}
+
+.refund-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.refund-row.total {
+  border: none;
+  border-top: 2px solid #667eea;
+  font-weight: bold;
+  color: #667eea;
+  padding-top: 12px;
+  margin-top: 5px;
+}
+
+.dispute-actions {
+  padding: 20px 0;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.form-actions button {
+  flex: 1;
+}
+
+.dispute-page .success {
+  background: #d1e7dd;
+  border: 1px solid #198754;
+  color: #0f5132;
+  text-align: center;
+  padding: 40px;
+}
+
+.dispute-page .success h2 {
+  margin-bottom: 15px;
+}
+
+.dispute-page .success p {
+  margin: 10px 0;
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+@media (max-width: 768px) {
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions button {
+    flex: none;
+  }
+}

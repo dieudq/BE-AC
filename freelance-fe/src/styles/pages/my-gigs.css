@@ -1,0 +1,213 @@
+/* ==================== MY GIGS PAGE ==================== */
+
+.my-gigs-page {
+  padding: 40px 0;
+}
+
+.my-gigs-page h1 {
+  margin-bottom: 30px;
+  font-size: 32px;
+}
+
+.section {
+  margin-bottom: 50px;
+}
+
+.section h2 {
+  margin-bottom: 20px;
+  font-size: 22px;
+  color: #333;
+  border-bottom: 2px solid #667eea;
+  padding-bottom: 10px;
+}
+
+.gigs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.gig-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border-left: 4px solid #667eea;
+  transition: all 0.3s;
+}
+
+.gig-card.applied {
+  border-left-color: #FFC107;
+  background: #fffbf0;
+}
+
+.gig-card:hover {
+  box-shadow: 0 5px 20px rgba(102, 126, 234, 0.2);
+  transform: translateY(-5px);
+}
+
+.gig-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.gig-header h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #333;
+  flex: 1;
+}
+
+.gig-header .status-badge,
+.gig-header .category-badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.gig-header .status-badge {
+  background: #FFC107;
+  color: white;
+}
+
+.gig-header .category-badge {
+  background: #e8eaf6;
+  color: #667eea;
+}
+
+.gig-desc {
+  color: #666;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.gig-info {
+  background: #f8f9fa;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}
+
+.gig-info p {
+  margin: 5px 0;
+  font-size: 13px;
+  color: #333;
+}
+
+.gig-info strong {
+  color: #667eea;
+  font-size: 16px;
+}
+
+.bid-msg {
+  font-style: italic;
+  color: #999;
+  font-size: 12px !important;
+}
+
+.gig-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding-top: 12px;
+  border-top: 1px solid #eee;
+}
+
+.gig-footer .btn-primary {
+  padding: 10px 15px;
+  font-size: 12px;
+  white-space: nowrap;
+  width: 100%;
+  text-align: center;
+}
+
+/* ==================== PROPOSAL FORM ==================== */
+
+.proposal-form {
+  padding: 15px 0;
+}
+
+.proposal-form h4 {
+  margin: 0 0 15px 0;
+  color: #333;
+  font-size: 14px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.proposal-form .form-group {
+  margin-bottom: 12px;
+}
+
+.proposal-form label {
+  display: block;
+  font-size: 11px;
+  color: #999;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.proposal-form input,
+.proposal-form textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.proposal-form textarea {
+  resize: none;
+}
+
+.proposal-form .form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.proposal-form .form-actions button {
+  flex: 1;
+  padding: 8px 12px;
+  font-size: 11px;
+}
+
+.empty {
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 12px;
+}
+
+.empty p {
+  color: #999;
+  margin: 10px 0;
+}
+
+@media (max-width: 768px) {
+  .gigs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gig-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .proposal-form .form-actions {
+    flex-direction: column;
+  }
+
+  .proposal-form .form-actions button {
+    width: 100%;
+  }
+}
